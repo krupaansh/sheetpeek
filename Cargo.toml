@@ -1,0 +1,20 @@
+[package]
+name = "sheetpeek"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+calamine = { version = "0.40.0", features = ["dates"] }
+chrono = { version = "0.4.46", default-features = false, features = ["alloc"] }
+csv = "1.4.0"
+eframe = { version = "0.38.1", default-features = false, features = ["glow", "default_fonts", "x11"] }
+rfd = "0.18.0"
+serde_json = "1.0.157"
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.101.0", features = ["Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_Foundation", "Win32_UI_Accessibility", "Win32_UI_Input_KeyboardAndMouse", "Win32_System_Threading", "Win32_Security", "Win32_Graphics_Gdi"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
